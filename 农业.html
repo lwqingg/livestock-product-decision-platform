@@ -1,0 +1,1647 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="filetype" content="0" />
+	<meta name="publishedtype" content="2" />
+	<meta name="pagetype" content="2" />
+	<meta name="catalogs" content="sj_2" />
+	<title>数据 - 频度数据</title>
+	<script src="http://www.moa.gov.cn/images/webdig.js" language="javascript" type="text/javascript" asyn></script>
+	<link rel="stylesheet" href="css/base0809.css" />
+  	<link rel="stylesheet" href="css/public.css" />
+	<link rel="stylesheet" href="css/index.css" />
+	<link rel="stylesheet" href="js/zTree/css/zTreeStyle/zTreeStyle2.css" />
+	<link rel="stylesheet" href="js/jquery-ui-1.12.1/jquery-ui.min.css" />
+
+	<style>
+	.ztree.left li a {
+		line-height: 24px;
+		height: 24px;
+		width: auto;
+	}
+	.stopButton {
+		font-size: 16px;
+		border: 1px solid #777777ab;
+		width: 60px;
+		margin: 20px auto;
+		background: #92000082;
+		padding: 3px;
+		border-radius: 5px;
+		cursor: pointer;
+		color: #ffffff66;
+	}
+	.stopButton:hover {
+		background: #920000;
+		color: #ffffff;
+	}
+	
+		#pop{display:none;}
+#pop_goNotGov_bg2{position:absolute;top:0;left:0;width:100%; height:3000px; z-index:300; background-color:#cccccc;  filter:alpha(Opacity=50);-moz-opacity:0.5;opacity: 0.5;}
+#pop_goNotGov{position:fixed; width:100%; top:150px; z-index:9999;}
+.pop_main{width:360px;margin:0 auto;}
+.pop_main .pop_tit{height:25px;line-height:25px;background:#c40001;color:#ffff00;font-weight:bold;font-size:14px;padding:0 0 0 10px;}
+.pop_main .pop_tit img{float:right;cursor:pointer;}
+.pop_main .pop_txt{font-size:16px;/*line-height:40px;*/background:url(http://www.moa.gov.cn/images/pop_ico.png) no-repeat 15px center;font-weight:bold;padding:0 0 0 55px;}
+.pop_main .pop_con{height:120px;background:url(http://www.moa.gov.cn/images/body_goNotGov.jpg) no-repeat;padding:55px 0 0;}
+.pop_main .pop_btn{text-align:center;padding:35px 0 0;overflow:hidden;}
+.pop_main .pop_btn span{display:inline-block;width:60px;height:30px;line-height:30px;text-align:center;background:#c40001;border:1px solid #7d0000;color:#fff;font-size:14px;margin:0 20px;cursor:pointer;}
+.pop_main .pop_btn span:hover{background:#ffff00;color:#000;
+}.rightCont{width:700px;}
+.selectGroup input {
+	background-image: url(./images/input-icon.png);
+	background-repeat: no-repeat;
+	background-position: right center;
+}
+	</style>
+	<script type="text/javascript" src="js/jquery-1.11.1.min.js"></script>
+	<script type="text/javascript" src="js/isMobile.js"></script>
+	<script type="text/javascript" src="js/jquery-ui-1.12.1/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="js/zTree/js/jquery.ztree.all.min.js"></script>
+	<script type="text/javascript" src="js/laydate.js"></script>
+	<script type="text/javascript" src="js/My97DatePicker/WdatePicker.js"></script>
+	<script type="text/javascript" src="js/echarts.js"></script>
+	<script type="text/javascript" src="js/china.js"></script>
+	<script type="text/javascript" src="js/geo.js"></script>
+	<script type="text/javascript" src="js/world.js"></script>
+	<script type="text/javascript" src="js/blockUI.js"></script>
+	<script type="text/javascript" src="js/expresstool.js"></script>
+	<script type="text/javascript" src="js/expresstool.jquery.js"></script>
+	<script type="text/javascript" src="js/formatFun.js"></script>
+	<script type="text/javascript" src="js/test.js"></script>
+	<script type="text/javascript">
+	
+var href;
+$(function(){
+    setTimeout(function(){ //判断提示ifa()
+            ifa()
+      },50)
+})
+function ifa(){ 
+	bindOnclick(document);
+
+	var fs= document.getElementsByTagName("iframe")
+	for(var j=0;j<fs.length ;j++ ){
+		var doc= fs[j].contentWindow.document;
+		bindOnclick(doc);
+
+	}
+	
+	function bindOnclick(doc){
+		var as= doc.getElementsByTagName("a"); 
+		for(var i=0;i<as.length;i++){ 
+			as[i].onclick=function(){ 
+				if(this.href.match(/^http.*$/)){ 
+				//	if(this.href.indexOf('.gov.')==-1&&this.href.indexOf('http://202.127.45')==-1&&this.href.indexOf('http://pfsc.agri.cn')==-1){ 
+					if(this.href.indexOf('.moa.gov.')==-1&&this.href.indexOf('agri.gov.cn')==-1&&this.href.indexOf('http://www.gov.cn')==-1&&this.href.indexOf('http://www.farmer.com.cn/xbpd/')==-1){ 
+                                            //国务院信息和时政要闻及农业部邮箱不提示
+						href=this.href; 
+						show('pop'); 
+						return false; 
+					} 
+				return true; 
+				} 
+			} 
+		} 
+	}
+	function ifPop(){
+	}
+
+} 
+function show(pop){ 
+	var o = document.getElementById(pop); 
+	o.style.display="block";
+	//o.setAttribute("style","display:block"); 
+	return false; 
+} 
+function go(){ 
+	window.open(href); 
+	//window.location.href=href; 
+	document.getElementById("pop").style.display="none";
+} 
+function hide(pop){ 
+	var o = document.getElementById(pop); 
+	document.getElementById("pop").style.display="none";
+	//o.setAttribute("style","display:none"); 
+	return false; 
+} 	
+	$(function () {
+		var basePath = '/nyb';
+
+		$(".gov-jgzz").on("mouseover", function () {
+			$("#gov-jgzz").toggleClass("none");
+			$("#num").hide();
+			$("#gov-jgzz").on("mouseover", function () {
+				$(this).removeClass("none");
+			}).on("mouseout", function () {
+				$(this).addClass("none");
+			});
+		}).on("mouseout", function () {
+			$("#gov-jgzz").addClass("none");
+			$("#num").show();
+		});
+		$(".gov-zsdwwz").on("mouseover", function () {
+			$("#gov-zsdwwz").toggleClass("none");
+			$("#num").hide();
+			$("#gov-zsdwwz").on("mouseover", function () {
+				$(this).removeClass("none");
+			}).on("mouseout", function () {
+				$(this).addClass("none");
+			});
+		}).on("mouseout", function () {
+			$("#gov-zsdwwz").addClass("none");
+			$("#num").show();
+		});
+		$(".gov-gwy").on("mouseover", function () {
+			$("#gov-gwy").toggleClass("none");
+			$("#num").hide();
+			$("#gov-gwy").on("mouseover", function () {
+				$(this).removeClass("none");
+			}).on("mouseout", function () {
+				$(this).addClass("none");
+			});
+		}).on("mouseout", function () {
+			$("#gov-gwy").addClass("none");
+			$("#num").show();
+		});
+		$(".gov-df").on("mouseover", function () {
+			$("#gov-df").toggleClass("none");
+			$("#num").hide();
+			$("#gov-df").on("mouseover", function () {
+				$(this).removeClass("none");
+			}).on("mouseout", function () {
+				$(this).addClass("none");
+			});
+		}).on("mouseout", function () {
+			$("#gov-df").addClass("none");
+			$("#num").show();
+		});
+
+		//左侧手风琴效果
+		$('.leftMenu').on('click', '.menuBox .head', function(){
+			$(this).find('i').toggleClass('act');
+			$(this).next('.menuCont').toggleClass('toggleHei0')
+		})
+
+		var pageType, pageItem, pageLevel, conditions = {}, defaultConditions = {};
+		if (_test.isTest) {
+			pageType = _test.frequencyInitItem
+		} else {
+			try {
+				pageType = '';
+				if(pageType == '' || pageType == 'null'){
+					pageType = null;
+				}
+			} catch (e) {
+				pageType = null;
+			};
+		}
+
+		function refreshTitle () {
+			$('#navT').html(pageType);
+			$('#navI').html(pageItem);
+			$('title').text('数据 - ' + pageType)
+		}
+
+		// FrequencyItems
+		function dealFrequencyItems (data) {
+			$('div.leftMenu').empty();
+			$('div.selectGroup').empty();
+			$('div.errorBox').empty().hide(0);
+			$('#chart').hide(0);
+			$('#dataTable').empty();
+			$('#dataPager').empty();
+			if (data.message === 'success') {
+				var $leftMenu = $('div.leftMenu');
+				$leftMenu.empty();
+				$.each(data.result, function (k, o) {
+					var $menuBox = $('<div class="menuBox">');
+					$menuBox.appendTo($leftMenu);
+					$menuBox.attr('_key', k);
+					var $head = $('<div class="head"><h2></h2><i></i><span class="head_line"></span></div>');
+					$head.appendTo($menuBox);
+					$head.find('h2').html(k);
+					var $menuCont = $('<div class="menuCont">');
+					$menuCont.appendTo($menuBox);
+					
+					if (o.type === 'list') {
+						var $ul = $('<ul>');
+						$ul.appendTo($menuCont);
+						$.each(o.data, function (i, d) {
+							var $li = $('<li><a href="javascript:void(0);"><i></i></a></li>');
+							$li.appendTo($ul);
+							var $a = $li.find('a');
+							$a.append(d.display);
+							$a.data({
+								'data': d,
+								'type': o.name
+							});
+						});
+					} else if (o.type === 'tree') {
+						var id = etool.randomId();
+						var $treePanel = $('<ul class="ztree">');
+						$treePanel.appendTo($menuCont);
+						$treePanel.attr({
+							id: '_tree' + id
+						});
+						$treePanel.css({
+							'padding-right': 0,
+							'padding-bottom': 0,
+						});
+						$treePanel.addClass('left');
+						var setting = {
+							view: {
+								showLine: false,
+								showIcon: false,
+								nameIsHTML: true
+							},
+							data: {
+								simpleData: {
+									enable: true
+								},
+								key: {
+									name: 'html',
+									title: 'display'
+								}
+							},
+							callback: {
+								onClick: function (e, treeId, treeNode) {
+									pageType = o.name;
+									pageItem = treeNode.name;
+									pageLevel = treeNode._level;
+									requestConditions ();
+									refreshTitle ();
+								}
+							}
+						};
+						var ztree = $.fn.zTree.init($treePanel, setting, inDeep(o.data));
+						ztree.expandAll(true);
+						ztree.expandAll(false);
+						$menuBox.data({
+							id: $treePanel.attr('id'),
+							ztree: ztree
+						});
+
+						function inDeep (list) {
+							$.each(list, function (i, o) {
+								o.html = '<i></i><span style="font-size:14px;">' + o.display + '</span>'
+								o._level = o.level;
+								if ($.type(o.children) === 'array' && o.children.length > 0) {
+									inDeep (o.children);
+								} else {
+									delete o.children
+								}
+							})
+							return list
+						}
+					}
+				});
+				setTimeout(function () {
+					$('.menuBox[_key!="' + pageType + '"] .head i').addClass('act');
+					$('.menuBox[_key!="' + pageType + '"] .menuCont').addClass('toggleHei0');
+					$('.menuBox[_key="' + pageType + '"] a:first').trigger('click');
+				}, 100);
+
+				return
+			}
+			var errorText = '加载数据时出现错误，请重试。'
+			$('div.errorBox').html(errorText).show(0);
+		}
+		if (_test.isTest) {
+			dealFrequencyItems (_test.frequencyItems)
+		} else {
+			jtool.block('请稍候...', function () {
+				$.ajax({
+					url: basePath + '/getFrequencyItems',
+					type: 'post',
+					dataType: 'json'
+				}).always(function(){
+					jtool.unblock();
+				}).done(dealFrequencyItems)
+			})
+		}
+		$('.leftMenu').on('click', '.menuBox .menuCont > ul:not(.ztree) li a', function () {
+			$('.leftMenu a').removeClass('colorRed');
+			$(this).addClass('colorRed');
+			pageType = $(this).data('type');
+			pageItem = $(this).data('data').name;
+			// pageLevel = $(this).data('data')._level;
+			requestConditions ();
+			refreshTitle ();
+		});
+
+		// FrequencyConditions
+		function requestConditions () {
+			if (_test.isTest) {
+				dealConditions (_test.frequencyConditions);
+			} else {
+				jtool.block('请稍候...', function () {
+					$.ajax({
+						url: basePath + '/getFrequencyConditions',
+						type: 'post',
+						dataType: 'json',
+						data: {item: pageItem, type: pageType, level: pageLevel}
+					}).always(function(){
+						jtool.unblock();
+					}).done(dealConditions)
+				})
+			}
+		}
+		function dealConditions (data) {
+			var now = new Date();
+			function dateFormat (date) {
+				var s = '-';
+				var result = '';
+				result += date.getFullYear() + s;
+				var m = date.getMonth() + 1;
+				result += (m < 10 ? '0' + m : m) + s;
+				var d = date.getDate();
+				result += d < 10 ? '0' + d : d;
+				return result;
+			}
+			function getWeek (date) {
+				var thisDay = date;  
+				var firstDay = new Date(date.getFullYear(), 0, 1);
+				var dayWeek = thisDay.getDay();
+				if (dayWeek === 0) dayWeek = 7;
+				startWeek = firstDay.getDay();
+				if(startWeek === 0) startWeek = 7;
+				return parseInt(((thisDay.getTime() - firstDay.getTime()) / (24 * 60 * 60 * 1000 )+ startWeek - dayWeek) / 7 + 1);
+			}
+
+			$('div.selectGroup').empty();
+			$('div.errorBox').empty().hide(0);
+			$('#chart').hide(0);
+			$('#dataTable').empty();
+			$('#dataPager').empty();
+			if (data.message === 'success') {
+				conditions = {};
+				$.each(data.result, function (i, c) {
+					defaultConditions[c.name] = c.checked;
+					var $div = $('<div>');
+					$div.appendTo($('.selectGroup'));
+					$div.css('width', 'auto');
+					var $span = $('<span>');
+					$span.appendTo($div);
+					$span.css({
+						width: '45px',
+						display: 'inline-block',
+						'padding-left': '10px'
+					})
+					$span.html(c.display + '：	');
+					if (c.type === 'list') {
+						var $select = $('<select>');
+						$select.appendTo($div);
+						$select.attr({
+							name: c.name,
+							_key: c.name,
+							_type: c.type
+						});
+						$select.append('<option>');
+						$.each(c.data, function (i, d) {
+							var $option = $('<option>');
+							$option.appendTo($select);
+							$option.attr({
+								value: d.name,
+								title: d.display
+							});
+							$option.html(d.display);
+						})						
+					} else if (c.type === 'tree') {
+						var id = etool.randomId();
+						var $input = $('<input type="text" class="input_tree" />');
+						$input.appendTo($div);
+						$input.prop('readonly', true);
+						$input.attr({
+							_key: c.name,
+							_type: c.type,
+							_rid: '_it' + id
+						});
+						$input.data('data', c.data);
+						$input.data('id', id);
+						$input.css({
+							padding: '0 10px',
+							'padding-right': '15px'
+						}).width(80)
+
+						var $pop = $('<div class="pop">');
+						$pop.appendTo($('body'));
+						$pop.attr('_id', '_pop' + id);
+						var $treePanel = $('<ul class="ztree">');
+						$treePanel.appendTo($pop);
+						$treePanel.attr({
+							id: '_tree' + id
+						});
+						$treePanel.css({
+							'padding-right': 0,
+							'padding-bottom': 0,
+						});
+						var setting = {
+							view: {
+								showLine: false,
+								showIcon: false,
+								nameIsHTML: true
+							},
+							data: {
+								simpleData: {
+									enable: true
+								},
+								key: {
+									name: 'html',
+									title: 'display'
+								}
+							},
+							callback: {
+								onClick: function (e, treeId, treeNode) {
+									var $a = $('#' + treeNode.tId + '_a');
+									if ($a.hasClass('colorRed')) {
+										$a.removeClass('colorRed');
+										conditions[c.name] = '';
+										$input.val('');
+										pageLevel = '';
+									} else {
+										$('#' + treeId + ' li a').removeClass('colorRed');
+										$a.addClass('colorRed');
+										conditions[c.name] = treeNode.name;
+										$input.val(treeNode.display);
+										pageLevel = treeNode._level;
+									}
+									$pop.hide(0);
+									var key = c.name;
+									var val = conditions[key];
+									conditions = {};
+									$.each(defaultConditions, function(k, value){
+										if ($.type(value) === 'array') {
+											conditions[k] = value;
+										}
+									});
+									conditions[key] = val;
+									requestTable (1);
+									$.each(defaultConditions, function (k, value) {
+										if (k !== key) {
+											if ($.type(value) === 'array') {
+												setDefaultValue(k, value);
+											} else {
+												setDefaultValue(k, null);
+											}
+										} else {
+											setDefaultValue(k, val);
+										}
+									});
+								}
+							}
+						};
+						var ztree = $.fn.zTree.init($treePanel, setting, inDeep(c.data));
+						ztree.expandAll(true);
+						ztree.expandAll(false);
+						$input.data('ztree', ztree);
+
+						function inDeep (list) {
+							$.each(list, function (i, o) {
+								o.html = '<i></i><span style="font-size:12px;">' + o.display + '</span>'
+								o._level = o.level;
+								if ($.type(o.children) === 'array' && o.children.length > 0) {
+									inDeep (o.children);
+								} else {
+									delete o.children
+								}
+							})
+							return list
+						}
+					} else if (c.type === 'area') {
+						var $select = $('<select>');
+						$select.appendTo($div);
+						$select.attr({
+							name: c.name,
+							_key: c.name,
+							_type: c.type
+						});
+						$select.append('<option>');
+						$.each(c.data, function (i, d) {
+							var $option = $('<option>');
+							$option.appendTo($select);
+							$option.attr({
+								value: d.name,
+								title: d.display
+							});
+							$option.html(d.display);
+						})
+					} else if (c.type === 'search') {
+						var $input = $('<input type="text" class="searchInput">');
+						$input.appendTo($div);
+						$input.attr({
+							name: c.name,
+							_key: c.name,
+							_type: c.type
+						});
+						$input.data('data', c.data);
+						$input.data('source', c.data);
+						$.each(c.data || [], function (i, o) {
+							o.label = o.display;
+						});
+						$input.autocomplete({
+							autoFocus: true,
+							source: c.data,
+							minLength: 0,
+							select: function(event, ui){
+								$input.data('dataValue', ui.item);
+								$input.val(ui.item.display);
+								conditions[c.name] = ui.item.name;
+								return false;
+							}
+						}).change(function () {
+							var data = $input.data('dataValue');
+							if(data){
+								if($input.val() != data.label){
+									$input.data('dataValue', null);
+									$input.val('');
+									conditions[c.name] = '';
+								}
+							}else{
+								$input.val('');
+								conditions[c.name] = '';
+							}
+						}).on('click', function () {
+							$(this).autocomplete('search', $(this).val());
+						});						
+					} else if (c.type === 'time' || c.type === 'year' || c.type === 'month' || c.type === 'quarter' || c.type === 'week') {
+						var id = etool.randomId();
+						var $from = $('<input type="text" class="laydate-icon">');
+						$from.appendTo($div);
+						$from.attr({
+							placeholder: '开始时间',
+							_key: c.name,
+							_type: c.type,
+							_utype: 'from',
+							id: 'from' + id
+						});
+						$from.prop('readonly', true);
+						$from.css({
+							width: '80px',
+							'padding-left': '6px'
+						});						
+						$div.append('-');
+						var $to = $('<input type="text" class="laydate-icon">');
+						$to.appendTo($div);
+						$to.attr({
+							placeholder: '结束时间',
+							_key: c.name,
+							_type: c.type,
+							_utype: 'to',
+							id: 'to' + id
+						});
+						$to.prop('readonly', true);
+						$to.css({
+							width: '80px',
+							'padding-left': '6px'
+						});
+						if (c.type === 'time') {
+							// 最近180天
+							// var defaultFrom = new Date(now.getTime() - 86400000 * 180), defaultTo = now;
+							// 最近5年
+							var defaultFrom = new Date('' + (parseInt(now.getFullYear()) - 4) + dateFormat(now).substring(4,11)), defaultTo = now;
+							$from.val(dateFormat(defaultFrom));
+							$to.val(dateFormat(defaultTo));
+							laydateInit($from, 'from', 'right');
+							laydateInit($to, 'to', 'right');
+						} else if (c.type === 'year') {
+							// 最近10年
+							$from.val(parseInt(now.getFullYear()) - 9);
+							$to.val(now.getFullYear());
+							setConditionTime (c.name, c.type, true);
+						} else if (c.type === 'month') {
+							// 最近24月
+							// var defaultFrom = new Date(parseInt(now.getFullYear()) - 2 + dateFormat(now).substring(4,11)), defaultTo = now;
+							// 最近5年
+							var defaultFrom = new Date('' + (parseInt(now.getFullYear()) - 4) + dateFormat(now).substring(4,11)), defaultTo = now;
+							$from.val(dateFormat(defaultFrom).substring(0,7));
+							$to.val(dateFormat(defaultTo).substring(0,7));
+							setConditionTime (c.name, c.type, true);
+						} else if (c.type === 'quarter') {
+							// 最近5年
+							$from.val(parseInt(now.getFullYear()) - 4 + '-0' + (parseInt(now.getMonth() / 3) + 1));
+							$to.val(now.getFullYear() + '-0' + (parseInt(now.getMonth() / 3) + 1));
+							$from.addClass('input_quarter');
+							$to.addClass('input_quarter');
+							setConditionTime (c.name, c.type, true);
+						} else if (c.type === 'week') {
+							// 最近10周
+							// var defaultFrom = new Date(now.getTime() - 86400000 * 10 * 7), defaultTo = now;
+							// 最近5年
+							var defaultFrom = new Date('' + (parseInt(now.getFullYear()) - 4) + dateFormat(now).substring(4,11)), defaultTo = now;
+							var from = getWeek(defaultFrom);
+							var to = getWeek(defaultTo);
+							$from.val(defaultFrom.getFullYear() + '-' + (from < 10 ? '0' + from : from));
+							$to.val(defaultTo.getFullYear() + '-' + (to < 10 ? '0' + to : to));
+							
+							var $fh = $('<input type="hidden" />');
+							$from.after($fh);
+							$fh.attr({
+								id: 'from' + id + 'h'
+							});
+							$fh.val(dateFormat(defaultFrom));
+							var $th = $('<input type="hidden" />');
+							$to.after($th);
+							$th.attr({
+								id: 'to' + id + 'h'
+							});
+							$th.val(dateFormat(defaultTo));
+							setConditionTime (c.name, c.type, true);
+						}
+						defaultConditions[c.name] = [$from.val(), $to.val()];
+					}
+				});
+
+				// clear & submit
+				var $div = $('<div>');
+				$div.appendTo($('.selectGroup'));
+				$div.addClass('buttonBox');
+				$div.css({
+					'width': '100%',
+					'text-align': 'center'
+				});
+				// var $span = $('<span>');
+				// $span.appendTo($div);
+				// $span.css({
+				// 	width: '10px',
+				// 	display: 'inline-block'
+				// })
+				// $span.html('&nbsp;');
+				var $search = $('<input type="button" value="搜索" />'); 
+				$search.appendTo($div);
+				$search.css({
+					"cursor": "pointer",
+					"border-radius": "5px",
+					"width": "80px",
+					"margin": "0 5px"
+				});
+				$search.on('click', function(){
+					requestTable (1);
+				});
+				var $clear = $('<input type="button" value="重置"" />');
+				$clear.appendTo($div);
+				$clear.css({
+					"cursor": "pointer",
+					"border-radius": "5px",
+					"width": "80px",
+					"margin": "0 5px"
+				});
+				$clear.on('click', function(){
+					conditions = $.extend({}, defaultConditions);
+					requestTable(1);
+					$.each(defaultConditions, setDefaultValue);
+				});
+				// 初始请求
+				$.each(defaultConditions, setDefaultValue);
+				requestTable(1);
+				return;
+			}
+			var errorText = '加载“'+ pageType + ' - ' + pageItem +'”数据时出现错误，请重试。'
+			$('div.errorBox').html(errorText).show(0);
+		}
+		function setDefaultValue (key, value) {
+			var $ele = $('.selectGroup [_key="' + key + '"]');
+			if ($ele.length > 0) {
+				var type = $ele.attr('_type');
+				if (type === 'list') {
+					if (value) {
+						var $option = $ele.find('option[value="' + value +'"]');
+						if ($option.length > 0) {
+							if (!$option.is(':visible')) {
+								$option.show(0);
+							}
+							$ele.val($option.attr('value'));
+							conditions[key] = $ele.val();
+							return;
+						}
+					}
+					$ele.val('');
+					conditions[key] = null;
+				} else if (type === 'tree') {
+					function findValue (list) {
+						var result;
+						if ($.type(list) === 'array' && list.length > 0) {
+							$.each(list, function (i, o) {
+								if (o.name === value) {
+									result = o;
+									return false
+								} else if ($.type(o.children) === 'array' && o.children.length > 0) {
+									var r = findValue(o.children);
+									if (r) {
+										result = r;
+										return false;
+									}
+								}
+							})
+						}
+						return result;
+					}
+					var treeId = '_tree' + $ele.data('id');
+					$('#' + treeId + ' li a').removeClass('colorRed');
+					if (value) {
+						var ztree = $ele.data('ztree');
+						var data = $ele.data('data');
+						var d = findValue(data);
+						if (d) {
+							var n = ztree.getNodeByParam('name', d.name);
+							if ($('#' + n.tId + '_a').hasClass('disabled')) {
+								$('#' + n.tId + '_a').removeClass('disabled');
+							}
+							conditions[key] = d.name;
+							pageLevel = d._level;
+							$ele.val(d.display);
+							var $a = $('#' + n.tId + '_a');
+							$a.addClass('colorRed');
+							if (n.parentTId) {
+								var pn =ztree.getNodeByTId(n.parentTId);
+								ztree.expandNode(pn, true);
+							}
+							return;
+						}
+					}
+					$('#' + treeId + ' li a').removeClass('colorRed');
+					conditions[key] = null;
+				} else if (type === 'area') {
+					if (value) {
+						var $option = $ele.find('option[value="' + value +'"]');
+						if ($option.length > 0) {
+							if (!$option.is(':visible')) {
+								$option.show(0);
+							}
+							$ele.val($option.attr('value'));
+							conditions[key] = $ele.val();
+							return;
+						}
+					}
+					$ele.val('');
+					conditions[key] = null;
+				} else if (type === 'search') {
+					if (value) {
+						var data = $ele.data('data');
+						var source = $ele.data('source');
+						var d = (data || []).filter(function(o){return o.name === value});
+						if (d.length > 0) {
+							var d = d[0];
+							if (!source.some(function(o){return o.name === d.name})) {
+								source.push(d);
+								$ele.data('source', d);
+								$ele.autocomplete('option', 'source', source);
+							}
+							$ele.data('dataValue', d);
+							$ele.val(d.display);
+							conditions[key] = value;
+							return;
+						}
+					}
+					$ele.val('');
+					conditions[key] = null;
+				} else if (type === 'time' || type === 'year' || type === 'month' || type === 'quarter' || type === 'week') {
+					if ($ele.length === 2 && $.type(value) === 'array' && value.length === 2) {
+						$ele.each(function (i) {
+							$(this).val(value[i]);
+						});
+						conditions[key] = value;
+					} else {
+						$ele.each(function (i) {
+							$(this).val('');
+						});
+						conditions[key] = [];
+					}
+				}
+			}
+		}
+		// condition list
+		$('.selectGroup').on('change', 'select[_type="list"]', function () {
+			var key = $(this).attr('name');
+			conditions[key] = $(this).val();
+			requestTable (1);
+		})
+		// condition area
+		$('.selectGroup').on('change', 'select[_type="area"]', function () {
+			var key = $(this).attr('name');
+			conditions[key] = $(this).val();
+			requestTable (1);
+		})
+		// condition time
+		function laydateInit ($el, type, position) {
+			if ($el.val() !== '') {
+				setConditionTime($el.attr('_key'), $el.attr('_type'), true);
+			}
+			setTimeout(function () {
+				laydate({
+					elem: '#' + $el.attr('id'),
+					issure: false,
+					isclear: false,
+					choose: function (dateStr) {
+						setConditionTime ($el.attr('_key'), $el.attr('_type'));
+					}
+				});
+			}, 10);
+		}
+		function setConditionTime (key, type, notRequest) {
+			var $from = $('.selectGroup input[_type="' + type + '"][_utype="from"][_key="' + key + '"]');
+			var $to = $('.selectGroup input[_type="' + type + '"][_utype="to"][_key="' + key + '"]');
+			conditions[key] = [$from.val(), $to.val()];
+			if (!notRequest) {
+				requestTable(1);
+			}
+		}
+		// condition tree
+		$('.selectGroup').on('click', 'input[_type="tree"]', function (e) {
+			var $input = $(this);
+			var id = $input.data('id');
+			var $pop = $('div.pop[_id="_pop' + id + '"]');
+			$pop.css({
+				left: $input.offset().left,
+				top: $input.offset().top + $input.outerHeight(true) - 1
+			}).show(0);
+		});
+		$('body').on('click', function (e) {
+			var $target = $(e.target);
+			if (!$target.hasClass('pop') && $target.parents('div.pop').length === 0 && !$target.hasClass('input_tree') && !$target.hasClass('input_quarter')) {
+				$('.pop').hide(0);
+			}
+		})
+		// conditioin year
+		$('.selectGroup').on('click', 'input[_type="year"]', function () {
+			var $input = $(this);
+			WdatePicker({
+				dateFmt: 'yyyy',
+				isShowClear: false,
+				onpicked: changed
+			});
+			function changed () {
+				setConditionTime($input.attr('_key'), $input.attr('_type'));
+			}
+		})
+		// conditioin month
+		$('.selectGroup').on('click', 'input[_type="month"]', function () {
+			var $input = $(this);
+			WdatePicker({
+				dateFmt: 'yyyy-MM',
+				isShowClear: false,
+				onpicked: changed
+			});
+			function changed () {
+				setConditionTime($input.attr('_key'), $input.attr('_type'));
+			}
+		})
+		// conditioin quarter
+		$('.selectGroup').on('click', 'input[_type="quarter"]', function () {
+			var $input = $(this);
+			var $popQ = $('#popQ');
+			var d = new Date();
+			if ($popQ.length === 0) {
+				$popQ = $('<div id="popQ" class="pop">');
+				$popQ.appendTo($('body'));
+				$popQ.css({
+					height: 'auto',
+					width: 'auto',
+					padding: '10px',
+					'font-size': '12px',
+					'color': '#555'
+				})
+				var $year = $('<select name="yearq">');
+				$year.appendTo($popQ);
+				var size = 100;
+				for (var i = 0; i < size; i++) {
+					var v = parseInt(d.getFullYear() - size / 2 + i);
+					var $option = $('<option>');
+					$option.appendTo($year);
+					$option.attr('value', v);
+					$option.html(v);
+				}
+				$popQ.append(' 年 - ');
+				var $quarter = $('<select name="quarterq">');
+				$quarter.appendTo($popQ);
+				for (var i = 0; i < 4; i++) {
+					var $option = $('<option>');
+					$option.appendTo($quarter);
+					$option.attr('value', '0' + (i + 1));
+					$option.html(i + 1);
+				}
+				$popQ.append(' 季度 ');
+				var $submit = $('<span>');
+				$submit.appendTo($popQ);
+				$submit.html('确定');
+				$submit.css({
+					'cursor': 'pointer',
+					'border': '1px solid #ccc',
+					'border-radius': '3px',
+					'padding': '3px 8px',
+					'margin-left': '5px'
+				})
+				$submit.on('click', function () {
+					var year = $year.val();
+					var quarter = $quarter.val();
+					var value = year + '-'+ quarter;
+					$input.val(value);
+					setConditionTime($input.attr('_key'), $input.attr('_type'));
+					$popQ.hide(0);
+				});
+			}
+			var value = $input.val();
+			if (value.length === 7) {
+				$popQ.find('[name="yearq"]').val(value.substring(0, 4));
+				$popQ.find('[name="quarterq"]').val(value.substring(5));
+			} else {
+				$popQ.find('[name="yearq"]').val(d.getFullYear());
+				$popQ.find('[name="quarterq"]').val('0' + (parseInt(defaultTo.getMonth() / 3) + 1));
+			}
+			$popQ.css({
+				left: $input.offset().left,
+				top: $input.offset().top + $input.outerHeight(true) - 1
+			}).show(0);
+		})
+		// conditioin week
+		$('.selectGroup').on('click', 'input[_type="week"]', function () {
+			var $input = $(this);
+			WdatePicker({
+				el: $input.attr('id') + 'h',
+				dateFmt: 'yyyy-MM-dd',
+				isShowWeek: true,
+				isShowClear: false,
+				errDealMode:3,
+				onpicked: changed
+			});
+			function changed () {
+				$dp.$($input.attr('id')).value = $dp.cal.getP('y') + '-' + $dp.cal.getP('W','WW');
+				setConditionTime($input.attr('_key'), $input.attr('_type'));
+			}
+		})
+
+		// table
+		function requestTable (page, needUpdateConditions) {
+			var rows = 20;
+			var params = {
+				page: page,
+				rows: rows,
+				type: pageType,
+				subType: pageItem,
+				level: pageLevel
+			};
+			$.each(conditions, function (k, v) {
+				if ($.type(v) === 'object' || $.type(v) === 'array') {
+					params[k] = JSON.stringify(v);
+				} else {
+					params[k] = v;
+				}
+			})
+			console.log(params);
+			var blockId = '_block' + etool.randomId(), req;
+			$.blockUI({
+				message: '<div>加载数据，请稍候...</div><div class="stopButton" id="' + blockId + '" style="">停止</div>',
+				baseZ: '9999',
+				css: {backgroundColor:'',border:'none',color:'#fff',fontSize:'20px'},
+				onBlock: function () {
+					$('#' + blockId).on('click', function () {
+						if (_test.isTest) {
+							jtool.unblock();
+						} else {
+							if (req && req.readyState !== 4) {
+								req.abort();
+							}
+						}
+					});
+					if (_test.isTest) {
+						dealTable (_test.tableDataWithChart);
+						setTimeout(function () {
+							jtool.unblock();
+						}, 2000);
+					} else {					
+						req = $.ajax({
+							url: basePath + '/getFrequencyData',
+							type: 'post',
+							dataType: 'json',
+							data: params
+						}).always(function(){
+							jtool.unblock();
+						}).done(dealTable)
+					}
+				}
+			});
+			if (_test.isTest) {
+				dealUpdateConditions (_test.frequencyConditionsUpdate);
+			} else {
+				$.ajax({
+					url: basePath + '/updateFrequencyConditions',
+					type: 'post',
+					dataType: 'json',
+					data: params
+				}).done(dealUpdateConditions)
+			}
+		}
+		function dealUpdateConditions (data) {
+			// dealUpdateConditions
+			if (data.message === 'success' && $.type(data.result) === 'object') {
+				$.each(data.result, function (key, values) {
+					var $ele = $('.selectGroup [_key="' + key + '"]');
+					if ($ele.length > 0) {
+						var type = $ele.attr('_type');
+						if (type === 'list') {
+							$ele.find('option:not(:selected, :first)').prop('disabled', true).hide(0);
+							$.each(values || [], function (i, v) {
+								$ele.find('option[value="' + v + '"]').prop('disabled', false).show(0);
+							})
+						} else if (type === 'area') {
+							$ele.find('option:not(:selected, :first)').prop('disabled', true).hide(0);
+							$.each(values || [], function (i, v) {
+								$ele.find('option[value="' + v + '"]').prop('disabled', false).show(0);
+							})
+						} else if (type === 'search') {
+							var source = $ele.data('data');
+							var dv = $ele.data('dataValue');
+							var dl = [];
+							$.each(values || [], function (i, v) {
+								var t = source.filter(function (d) {
+									return d.name === v;
+								});
+								dl = dl.concat(t);
+							})
+							if (dv && !dl.some(function(d){return d.name === dv.name})) {
+								dl.push(dv);
+							}
+							$ele.data('source', dl);
+							$ele.autocomplete('option', 'source', dl);
+						} else if (type === 'tree') {
+							// deal tree update conditions
+							var treeId = '_tree' + $ele.data('id');
+							$('#' + treeId + ' li a:not(.colorRed)').addClass('disabled');
+							var ztree = $ele.data('ztree');
+							// var data = $ele.data('data');
+							$.each(values || [], function (i, v) {
+								var n = ztree.getNodeByParam('name', v);
+								var $a = $('#' + n.tId + '_a');
+								$a.removeClass('disabled');
+							})
+						}
+					}
+				})
+			}
+		}
+		function dealTable (data) {
+			$('div.errorBox').empty().hide(0);
+			$('#chart').hide(0);
+			$('#dataTable').empty();
+			$('#dataPager').empty();
+			if (data.message === 'success') {
+				if ($.type(data.result) === 'object' && $.type(data.result.title) === 'array' && data.result.title.length > 0) {
+					var $head = $('<thead><tr></tr></thead>');
+					$head.appendTo($('#dataTable'));
+					$.each(data.result.title, function (i, o) {
+						var $td = $('<td>');
+						$td.appendTo($head.find('tr'));
+						$td.html(o.display);
+						$td.css({
+							'max-width': '150px'
+						});
+					});
+					if ($.type(data.result.pageInfo) === 'object' 
+					&& $.type(data.result.pageInfo.total) === 'number'
+					&& data.result.pageInfo.total > 0
+					&& $.type(data.result.pageInfo.page) === 'number'
+					&& data.result.pageInfo.page > 0
+					&& data.result.pageInfo.total >= data.result.pageInfo.page
+					&& $.type(data.result.pageInfo.table) === 'array'
+					&& data.result.pageInfo.table.length > 0) {
+						// table data
+						var $tbody = $('<tbody>');
+						$tbody.appendTo($('#dataTable'));
+						$.each(data.result.pageInfo.table, function (i, o) {
+							var $tr = $('<tr>');
+							$tr.appendTo($tbody);
+							$.each(data.result.title, function (j, t) {
+								var $td = $('<td>');
+								if (t.formatFun && $.type(formatFun[t.formatFun]) === 'function') {
+									$td = formatFun[t.formatFun]($td, o[t.name]);
+								} else {
+									$td.attr('title', o[t.name]);
+									$td.html(o[t.name]);
+								}
+								$td.appendTo($tr);
+								$td.css({
+									'max-width': '150px'
+								});
+							})
+						});
+
+						// pager
+						var page = data.result.pageInfo.page;
+						var total = data.result.pageInfo.total;
+						var fixed = 3, min, max;
+						if (page - fixed > 1) {
+							min = page - fixed
+							if (page + fixed > total) {
+								max = total
+							} else {
+								max = page + fixed
+							}
+						} else {
+							min = 1
+							max = min + 2 * fixed
+							if (max > total) {
+							max = total
+							}
+						}
+
+						var $first = $('<a href="javascript:void(0);">首页</a>');
+						$first.appendTo($('#dataPager'));
+						$first.data('page', 1);
+						var $prev = $('<a href="javascript:void(0);">上一页</a>');
+						$prev.appendTo($('#dataPager'));
+						if (page > 1) {
+							$prev.data('page', page - 1);	
+						} else {
+							$prev.data('page', 1);
+						}
+						for (i = min; i <= max; i++) {  
+							var $page = $('<a href="javascript:void(0);"></a>');
+							$page.appendTo($('#dataPager'));
+							$page.html(i);
+							$page.data('page', i);
+							if (page === i) {
+								$page.addClass('act');
+							}
+						}
+						var $next = $('<a href="javascript:void(0);">下一页</a>');
+						$next.appendTo($('#dataPager'));
+						if (page < total) {
+							$next.data('page', page + 1);	
+						} else {
+							$next.data('page', total);
+						}
+						var $last = $('<a href="javascript:void(0);">尾页</a>');
+						$last.appendTo($('#dataPager'));
+						$last.data('page', total);
+						
+						if ($.type(data.result.echarts) === 'object') {
+							$('#chart').show(0)
+							var myChart = $('#chart').data('myChart');
+							if (!myChart) {
+								myChart = echarts.init($('#chart').get(0));
+								$('#chart').data('myChart', myChart);
+							}
+							var option = data.result.echarts;
+							myChart.clear();
+							myChart.setOption(option);
+						}
+
+						return;
+					}
+					
+				}
+			}
+			var errorText = '没有数据。'
+			$('div.errorBox').html(errorText).show(0);
+		}
+
+		$('#dataPager').on('click', 'a', function () {
+			var page = $(this).data('page');
+			requestTable (page);
+		})
+	});
+	</script>
+</head>
+<body oncopy="return false">
+	<!-- header -->
+	<iframe src="http://www.moa.gov.cn/iframe/top_sj/" frameborder="no" style="width: 100%; height: 240px; overflow: hidden;"></iframe>
+	<!-- main -->
+	<div class="main clearfix">
+	<div id="pop" style="display:none">
+    <div id="pop_goNotGov_bg2" style="height:2278px;"></div>
+	<div id="pop_goNotGov">
+        <div class="pop_main">
+            <div class="pop_tit"><img src="http://www.moa.gov.cn/images/X_goNotGov.jpg" onclick="hide('pop');" />提示信息</div>
+            <div class="pop_con">
+                <div class="pop_txt">您即将离开农业农村部门户网站，是否继续？</div>
+                <div class="pop_btn"><span onclick="go()">确&nbsp;定</span><span onclick="hide('pop')">取&nbsp;消</span></div>
+            </div>
+        </div>
+	</div>
+</div>
+		<div class="pos">
+			<p class="main-title2">当前位置：
+				<a href="http://www.moa.gov.cn" target="_blank" title="首页">首页</a>><a href="index.jsp" title="数据">数据</a>><a href="#" id="navT"></a>><a href="#" id="navI"></a>
+			</p>
+		</div>
+		<div class="leftMenu"></div>
+		<div class="rightCont">
+			<div class="centerBox bgc">
+				<div class="selectGroup"></div>
+			</div>
+			<div class="centerBox">
+				<div class="chartItem" id="chart"></div>
+				<table class="table" id="dataTable"></table>
+				<div class="pagination" id="dataPager"></div>		
+				<div class="errorBox"></div>
+			</div>
+		</div>
+	</div>
+	<!-- footer -->
+	
+
+<div class="footer">
+    <div class="main footer-box">
+        <ul>
+            <li class="gov-link gov-jgzz">
+                <a>机关子站
+                    <img src="http://www.moa.gov.cn/images/gov-links-arrow-icon1_03.png">
+                </a>
+            </li>
+            <li class="gov-link gov-zsdwwz">
+                <a>直属单位网站
+                    <img src="http://www.moa.gov.cn/images/gov-links-arrow-icon1_03.png">
+                </a>
+            </li>
+            <li class="gov-link-2">
+                <a href="http://www.gov.cn/">
+                    <img src="http://www.moa.gov.cn/images/gov-links-pic_1_03.png">
+                </a>
+            </li>
+            <li class="gov-link-1 gov-gwy">
+                <a>国务院各部门网站
+                    <img src="http://www.moa.gov.cn/images/gov-links-arrow-icon1_03.png">
+                </a>
+            </li>
+            <li class="gov-link-1 gov-df">
+                <a>地方农业管理部门网站
+                    <img src="http://www.moa.gov.cn/images/gov-links-arrow-icon1_03.png">
+                </a>
+            </li>
+        </ul>
+      	<div class="gov-list-box  none" id="gov-jgzz">
+					<div class="gov-list ">
+						<ol>
+							
+							<li><a href='http://www.bgt.moa.gov.cn' title='办公厅（对台湾农业事务办公室）' target="_blank">办公厅（对台湾农业事务办公室）</a></li>
+							
+							<li><a href='http://www.rss.moa.gov.cn' title='人事司' target="_blank">人事司</a></li>
+							
+							<li><a href='http://www.fgs.moa.gov.cn' title='法规司' target="_blank">法规司</a></li>
+							
+							<li><a href='http://www.zcggs.moa.gov.cn' title='政策与改革司' target="_blank">政策与改革司</a></li>
+							
+							<li><a href='http://www.jhs.moa.gov.cn' title='发展规划司' target="_blank">发展规划司</a></li>
+							
+							<li><a href='http://www.jcs.moa.gov.cn' title='计划财务司' target="_blank">计划财务司</a></li>
+							
+							<li><a href='http://www.xccys.moa.gov.cn/' title='乡村产业发展司' target="_blank">乡村产业发展司</a></li>
+							
+							<li><a href='http://www.shsys.moa.gov.cn/' title='农村社会事业促进司' target="_blank">农村社会事业促进司</a></li>
+							
+							<li><a href='http://www.hzjjs.moa.gov.cn' title='农村合作经济指导司' target="_blank">农村合作经济指导司</a></li>
+							
+							<li><a href='http://www.scs.moa.gov.cn' title='市场与信息化司' target="_blank">市场与信息化司</a></li>
+							
+							<li><a href='http://www.gjs.moa.gov.cn' title='国际合作司' target="_blank">国际合作司</a></li>
+							
+							<li><a href='http://www.kjs.moa.gov.cn' title='科技教育司（农业转基因生物安全管理办公室）' target="_blank">科技教育司（农业转基因生物安全管理办公室）</a></li>
+							
+							<li><a href='http://www.jgs.moa.gov.cn' title='农产品质量安全监管司' target="_blank">农产品质量安全监管司</a></li>
+							
+							<li><a href='http://www.zzys.moa.gov.cn' title='种植业管理司（农药管理司）' target="_blank">种植业管理司（农药管理司）</a></li>
+							
+							<li><a href='http://www.xmsyj.moa.gov.cn' title='畜牧兽医局' target="_blank">畜牧兽医局</a></li>
+							
+							<li><a href='http://www.yyj.moa.gov.cn' title='渔业渔政管理局' target="_blank">渔业渔政管理局</a></li>
+							
+							<li><a href='http://www.nkj.moa.gov.cn/' title='农垦局' target="_blank">农垦局</a></li>
+							
+							<li><a href='http://www.zys.moa.gov.cn' title='种业管理司' target="_blank">种业管理司</a></li>
+							
+							<li><a href='http://www.njhs.moa.gov.cn' title='农业机械化管理司' target="_blank">农业机械化管理司</a></li>
+							
+							<li><a href='http://www.ntjss.moa.gov.cn/' title='农田建设管理司' target="_blank">农田建设管理司</a></li>
+							
+							<li><a href='http://www.dangwei.moa.gov.cn' title='机关党委' target="_blank">机关党委</a></li>
+							
+							<li><a href='http://www.ltxgbj.moa.gov.cn' title='离退休干部局' target="_blank">离退休干部局</a></li>
+							
+							<li><a href='http://www.cjyzbgs.moa.gov.cn' title='长江流域渔政监督管理办公室' target="_blank">长江流域渔政监督管理办公室</a></li>
+							
+
+
+						</ol>	
+					</div>
+				</div>
+				<div class="gov-list-box  none" id="gov-zsdwwz">
+					<div class="gov-list">
+						<ol>
+
+							
+							<li><a href='http://www.jgfwj.agri.cn/' title='农业农村部机关服务中心( 农业农村部机关服务局 )' target="_blank">农业农村部机关服务中心( 农业农村部机关服务局 )</a></li>															
+							<li><a href='http://www.caas.cn/' title='中国农业科学院' target="_blank">中国农业科学院</a></li>															
+							<li><a href='http://www.cafs.ac.cn/' title='中国水产科学研究院' target="_blank">中国水产科学研究院</a></li>															
+							<li><a href='http://www.catas.cn/' title='中国热带农业科学院' target="_blank">中国热带农业科学院</a></li>															
+							<li><a href='http://www.ciae.com.cn/' title='全国农业展览馆（中国农业博物馆）' target="_blank">全国农业展览馆（中国农业博物馆）</a></li>															
+							<li><a href='http://www.ntv.cn/' title='中国农业电影电视中心' target="_blank">中国农业电影电视中心</a></li>															
+							<li><a href='http://www.farmer.com.cn/' title='农民日报社' target="_blank">农民日报社</a></li>															
+							<li><a href='http://www.ccap.com.cn/' title='中国农业出版社（农村读物出版社）' target="_blank">中国农业出版社（农村读物出版社）</a></li>															
+							<li><a href='http://www.crnews.net/' title='中国农村杂志社' target="_blank">中国农村杂志社</a></li>															
+							<li><a href='http://www.gbxy.agri.cn/' title='中央农业干部教育培训中心（农业农村部管理干部学院、中国共产党农业农村部党校）' target="_blank">中央农业干部教育培训中心（农业农村部管理干部学院、中国共产党农业农村部党校）</a></li>															
+							<li><a href='http://www.rlzy.agri.cn/' title='农业农村部人力资源开发中心、中国农学会' target="_blank">农业农村部人力资源开发中心、中国农学会</a></li>															
+							<li><a href='http://www.rcre.agri.cn/' title='农业农村部农村经济研究中心' target="_blank">农业农村部农村经济研究中心</a></li>															
+							<li><a href='http://www.agri.cn/' title='农业农村部信息中心' target="_blank">农业农村部信息中心</a></li>															
+							<li><a href='http://www.aqsc.agri.cn/' title='农业农村部农产品质量安全中心（农业农村部优质农产品开发服务中心）' target="_blank">农业农村部农产品质量安全中心（农业农村部优质农产品开发服务中心）</a></li>															
+							<li><a href='http://www.greenfood.agri.cn/' title='中国绿色食品发展中心' target="_blank">中国绿色食品发展中心</a></li>															
+							<li><a href='http://www.aape.org.cn' title='农业农村部规划设计研究院' target="_blank">农业农村部规划设计研究院</a></li>
+							<li><a href='http://www.abdc.agri.cn/' title='农业农村部大数据发展中心' target="_blank">农业农村部大数据发展中心</a></li>															
+							<li><a href='http://www.gczx.agri.cn/' title='农业农村部工程建设服务中心' target="_blank">农业农村部工程建设服务中心</a></li>															
+							<li><a href='http://www.ckzx.agri.cn/' title='农业农村部财会服务中心、中华农业科教基金会' target="_blank">农业农村部财会服务中心、中华农业科教基金会</a></li>															
+							<li><a href='http://www.fecc.agri.cn/' title='农业农村部对外经济合作中心（中国-欧洲联盟农业技术中心）' target="_blank">农业农村部对外经济合作中心（中国-欧洲联盟农业技术中心）</a></li>															
+							<li><a href='http://www.mczx.agri.cn/' title='农业农村部农业贸易促进中心(中国国际贸易促进委员会农业行业分会、中国国际商会农业行业分会)' target="_blank">农业农村部农业贸易促进中心(中国国际贸易促进委员会农业行业分会、中国国际商会农业行业分会)</a></li>															
+							<li><a href='http://www.cicos.agri.cn/' title='农业农村部国际交流服务中心' target="_blank">农业农村部国际交流服务中心</a></li>															
+							<li><a href='http://www.ngx.net.cn' title='中央农业广播电视学校(农业农村部农民科技教育培训中心)、中国农民体育协会' target="_blank">中央农业广播电视学校(农业农村部农民科技教育培训中心)、中国农民体育协会</a></li>															
+							<li><a href='http://www.nybkjfzzx.cn/' title='农业农村部科技发展中心' target="_blank">农业农村部科技发展中心</a></li>															
+							<li><a href='http://www.reea.agri.cn/' title='农业农村部农业生态与资源保护总站' target="_blank">农业农村部农业生态与资源保护总站</a></li>															
+							<li><a href='http://www.natesc.org.cn' title='全国农业技术推广服务中心' target="_blank">全国农业技术推广服务中心</a></li>															
+							<li><a href='http://www.chinapesticide.org.cn/' title='农业农村部农药检定所（国际食品法典农药残留委员会秘书处）' target="_blank">农业农村部农药检定所（国际食品法典农药残留委员会秘书处）</a></li>															
+							<li><a href='http://www.gdzl.agri.cn/' title='农业农村部耕地质量监测保护中心' target="_blank">农业农村部耕地质量监测保护中心</a></li>															
+							<li><a href='http://www.amic.agri.cn' title='农业农村部农业机械化总站' target="_blank">农业农村部农业机械化总站</a></li>															
+							<li><a href='http://www.nahs.org.cn/' title='全国畜牧总站' target="_blank">全国畜牧总站</a></li>															
+							<li><a href='http://www.cadc.net.cn' title='中国动物疫病预防控制中心（农业农村部屠宰技术中心）' target="_blank">中国动物疫病预防控制中心（农业农村部屠宰技术中心）</a></li>															
+							<li><a href='http://www.ivdc.org.cn/' title='中国兽医药品监察所（农业农村部兽药评审中心）' target="_blank">中国兽医药品监察所（农业农村部兽药评审中心）</a></li>															
+							<li><a href='http://www.cahec.cn/' title='中国动物卫生与流行病学中心' target="_blank">中国动物卫生与流行病学中心</a></li>															
+							<li><a href='http://www.farmchina.org.cn/' title='中国农垦经济发展中心（农业农村部南亚热带作物中心）' target="_blank">中国农垦经济发展中心（农业农村部南亚热带作物中心）</a></li>															
+							<li><a href='http://www.shsyzx.agri.cn/' title='农业农村部农村社会事业发展中心（农业农村部乡镇企业发展中心）' target="_blank">农业农村部农村社会事业发展中心（农业农村部乡镇企业发展中心）</a></li>															
+							<li><a href='http://www.nftec.agri.cn/' title='全国水产技术推广总站、中国水产学会' target="_blank">全国水产技术推广总站、中国水产学会</a></li>
+							<li><a href='http://www.yzbzzx.agri.cn/' title='农业农村部渔政保障中心' target="_blank">农业农村部渔政保障中心</a></li>																														
+						</ol>
+					</div>
+				</div>
+				<div class="gov-list-box none" id="gov-gwy">
+					<div class="gov-list ">
+						<dl>
+							
+							<dd><a href='https://www.fmprc.gov.cn/web/' title='外交部' target="_blank">外交部</a></dd>
+							
+							<dd><a href='http://www.mod.gov.cn/' title='国防部' target="_blank">国防部</a></dd>
+							
+							<dd><a href='https://www.ndrc.gov.cn' title='国家发展和改革委员会' target="_blank">国家发展和改革委员会</a></dd>
+							
+							<dd><a href='http://www.moe.gov.cn' title='教育部' target="_blank">教育部</a></dd>
+							
+							<dd><a href='https://www.most.gov.cn' title='科学技术部' target="_blank">科学技术部</a></dd>
+							
+							<dd><a href='https://www.miit.gov.cn/' title='工业和信息化部' target="_blank">工业和信息化部</a></dd>
+							
+							<dd><a href='https://www.neac.gov.cn/' title='国家民族事务委员会' target="_blank">国家民族事务委员会</a></dd>
+							
+							<dd><a href='https://www.mps.gov.cn' title='公安部' target="_blank">公安部</a></dd>
+							
+							<dd><a href='javascript:void(0)' title='国家安全部' target="_blank">国家安全部</a></dd>
+							
+							<dd><a href='https://www.mca.gov.cn' title='民政部' target="_blank">民政部</a></dd>
+							
+							<dd><a href='http://www.moj.gov.cn/' title='司法部' target="_blank">司法部</a></dd>
+							
+							<dd><a href='http://www.mof.gov.cn' title='财政部' target="_blank">财政部</a></dd>
+							
+							<dd><a href='http://www.mohrss.gov.cn/' title='人力资源和社会保障部' target="_blank">人力资源和社会保障部</a></dd>
+							
+							<dd><a href='https://www.mnr.gov.cn/' title='自然资源部' target="_blank">自然资源部</a></dd>
+							
+							<dd><a href='https://www.mee.gov.cn/' title='生态环境部' target="_blank">生态环境部</a></dd>
+							
+							<dd><a href='https://www.mohurd.gov.cn/' title='住房和城乡建设部' target="_blank">住房和城乡建设部</a></dd>
+							
+							<dd><a href='https://www.mot.gov.cn/' title='交通运输部' target="_blank">交通运输部</a></dd>
+							
+							<dd><a href='http://www.mwr.gov.cn/' title='水利部' target="_blank">水利部</a></dd>
+							
+							<dd><a href='http://www.moa.gov.cn' title='农业农村部' target="_blank">农业农村部</a></dd>
+							
+							<dd><a href='http://www.mofcom.gov.cn/' title='商务部' target="_blank">商务部</a></dd>
+							
+							<dd><a href='https://www.mct.gov.cn/' title='文化和旅游部' target="_blank">文化和旅游部</a></dd>
+							
+							<dd><a href='http://www.nhc.gov.cn/' title='国家卫生健康委员会' target="_blank">国家卫生健康委员会</a></dd>
+							
+							<dd><a href='http://www.mva.gov.cn/' title='退役军人事务部' target="_blank">退役军人事务部</a></dd>
+							
+							<dd><a href='https://www.mem.gov.cn/' title='应急管理部' target="_blank">应急管理部</a></dd>
+							
+							<dd><a href='http://www.pbc.gov.cn/' title='中国人民银行' target="_blank">中国人民银行</a></dd>
+							
+							<dd><a href='https://www.audit.gov.cn/' title='审计署' target="_blank">审计署</a></dd>
+							
+							<dd><a href='http://www.moe.gov.cn/jyb_sy/China_Language/' title='国家语言文字工作委员会' target="_blank">国家语言文字工作委员会</a></dd>
+							
+							<dd><a href='http://www.cnsa.gov.cn/' title='国家航天局' target="_blank">国家航天局</a></dd>
+							
+							<dd><a href='http://www.caea.gov.cn/' title='国家原子能机构' target="_blank">国家原子能机构</a></dd>
+							
+							<dd><a href='javascript:void(0)' title='国家外国专家局' target="_blank">国家外国专家局</a></dd>
+							
+							<dd><a href='javascript:void(0)' title='国家海洋局' target="_blank">国家海洋局</a></dd>
+							
+							<dd><a href='https://nnsa.mee.gov.cn/' title='国家核安全局' target="_blank">国家核安全局</a></dd>
+							
+							<dd><a href='https://www.nrra.gov.cn/' title='国家乡村振兴局' target="_blank">国家乡村振兴局</a></dd>
+							
+							<dd><a href='http://www.sasac.gov.cn/' title='国务院国有资产监督管理委员会' target="_blank">国务院国有资产监督管理委员会</a></dd>
+							
+							<dd><a href='http://www.customs.gov.cn/' title='海关总署' target="_blank">海关总署</a></dd>
+							
+							<dd><a href='http://www.chinatax.gov.cn/' title='国家税务总局' target="_blank">国家税务总局</a></dd>
+							
+							<dd><a href='https://www.samr.gov.cn/' title='国家市场监督管理总局' target="_blank">国家市场监督管理总局</a></dd>
+							
+							<dd><a href='http://www.cbirc.gov.cn/cn/view/pages/index/index.html' title='国家金融监督管理总局' target="_blank">国家金融监督管理总局</a></dd>
+							
+							<dd><a href='http://www.csrc.gov.cn/' title='中国证券监督管理委员会' target="_blank">中国证券监督管理委员会</a></dd>
+							
+							<dd><a href='http://www.nrta.gov.cn/' title='国家广播电视总局' target="_blank">国家广播电视总局</a></dd>
+							
+							<dd><a href='https://www.sport.gov.cn/' title='国家体育总局' target="_blank">国家体育总局</a></dd>
+							
+							<dd><a href='https://www.gjxfj.gov.cn/gjxfj/index.htm' title='国家信访局' target="_blank">国家信访局</a></dd>
+							
+							<dd><a href='http://www.stats.gov.cn/' title='国家统计局' target="_blank">国家统计局</a></dd>
+							
+							<dd><a href='https://www.cnipa.gov.cn' title='国家知识产权局' target="_blank">国家知识产权局</a></dd>
+							
+							<dd><a href='http://www.cidca.gov.cn/' title='国家国际发展合作署' target="_blank">国家国际发展合作署</a></dd>
+							
+							<dd><a href='http://www.nhsa.gov.cn/' title='国家医疗保障局' target="_blank">国家医疗保障局</a></dd>
+							
+							<dd><a href='http://www.counsellor.gov.cn/' title='国务院参事室' target="_blank">国务院参事室</a></dd>
+							
+							<dd><a href='http://www.ggj.gov.cn/' title='国家机关事务管理局' target="_blank">国家机关事务管理局</a></dd>
+							
+							<dd><a href='javascript:void(0)' title='国家反垄断局' target="_blank">国家反垄断局</a></dd>
+							
+							<dd><a href='http://www.cnca.gov.cn/' title='国家认证认可监督管理委员会' target="_blank">国家认证认可监督管理委员会</a></dd>
+							
+							<dd><a href='http://www.sac.gov.cn/' title='国家标准化管理委员会' target="_blank">国家标准化管理委员会</a></dd>
+							
+							<dd><a href='https://www.ncac.gov.cn/' title='国家新闻出版署（国家版权局）' target="_blank">国家新闻出版署（国家版权局）</a></dd>
+							
+							<dd><a href='https://www.sara.gov.cn/' title='国家宗教事务局' target="_blank">国家宗教事务局</a></dd>
+							
+							<dd><a href='https://www.gov.cn/guoqing/2018-06/22/content_5300522.htm' title='国务院研究室' target="_blank">国务院研究室</a></dd>
+							
+							<dd><a href='https://www.gqb.gov.cn/' title='国务院侨务办公室' target="_blank">国务院侨务办公室</a></dd>
+							
+							<dd><a href='https://www.hmo.gov.cn/' title='国务院港澳事务办公室' target="_blank">国务院港澳事务办公室</a></dd>
+							
+							<dd><a href='http://www.gwytb.gov.cn/' title='国务院台湾事务办公室' target="_blank">国务院台湾事务办公室</a></dd>
+							
+							<dd><a href='http://www.cac.gov.cn/' title='国家互联网信息办公室' target="_blank">国家互联网信息办公室</a></dd>
+							
+							<dd><a href='http://www.scio.gov.cn/index.htm' title='国务院新闻办公室' target="_blank">国务院新闻办公室</a></dd>
+							
+							<dd><a href='http://203.192.6.89/xhs/' title='新华通讯社' target="_blank">新华通讯社</a></dd>
+							
+							<dd><a href='https://www.cas.cn/' title='中国科学院' target="_blank">中国科学院</a></dd>
+							
+							<dd><a href='http://www.cass.cn/' title='中国社会科学院' target="_blank">中国社会科学院</a></dd>
+							
+							<dd><a href='https://www.cae.cn/' title='中国工程院' target="_blank">中国工程院</a></dd>
+							
+							<dd><a href='https://www.drc.gov.cn/default.aspx' title='国务院发展研究中心' target="_blank">国务院发展研究中心</a></dd>
+							
+							<dd><a href='javascript:void(0)' title='中央广播电视总台' target="_blank">中央广播电视总台</a></dd>
+							
+							<dd><a href='https://www.cma.gov.cn/' title='中国气象局' target="_blank">中国气象局</a></dd>
+							
+							<dd><a href='https://www.ccps.gov.cn/' title='国家行政学院' target="_blank">国家行政学院</a></dd>
+							
+							<dd><a href='http://www.lswz.gov.cn/' title='国家粮食和物资储备局' target="_blank">国家粮食和物资储备局</a></dd>
+							
+							<dd><a href='http://www.nea.gov.cn/' title='国家能源局' target="_blank">国家能源局</a></dd>
+							
+							<dd><a href='javascript:void(0)' title='国家数据局' target="_blank">国家数据局</a></dd>
+							
+							<dd><a href='http://www.sastind.gov.cn/' title='国家国防科技工业局' target="_blank">国家国防科技工业局</a></dd>
+							
+							<dd><a href='http://www.tobacco.gov.cn/gjyc/index.shtml' title='国家烟草专卖局' target="_blank">国家烟草专卖局</a></dd>
+							
+							<dd><a href='https://www.nia.gov.cn/' title='国家移民管理局' target="_blank">国家移民管理局</a></dd>
+							
+							<dd><a href='http://www.forestry.gov.cn/' title='国家林业和草原局' target="_blank">国家林业和草原局</a></dd>
+							
+							<dd><a href='http://www.nra.gov.cn/' title='国家铁路局' target="_blank">国家铁路局</a></dd>
+							
+							<dd><a href='http://www.caac.gov.cn/index.html' title='中国民用航空局' target="_blank">中国民用航空局</a></dd>
+							
+							<dd><a href='https://www.spb.gov.cn/' title='国家邮政局' target="_blank">国家邮政局</a></dd>
+							
+							<dd><a href='http://www.ncha.gov.cn/' title='国家文物局' target="_blank">国家文物局</a></dd>
+							
+							<dd><a href='http://www.natcm.gov.cn/' title='国家中医药管理局' target="_blank">国家中医药管理局</a></dd>
+							
+							<dd><a href='javascript:void(0)' title='国家疾病预防控制局' target="_blank">国家疾病预防控制局</a></dd>
+							
+							<dd><a href='https://www.chinamine-safety.gov.cn/' title='国家矿山安全监察局' target="_blank">国家矿山安全监察局</a></dd>
+							
+							<dd><a href='https://www.119.gov.cn/' title='国家消防救援局' target="_blank">国家消防救援局</a></dd>
+							
+							<dd><a href='http://www.safe.gov.cn/' title='国家外汇管理局' target="_blank">国家外汇管理局</a></dd>
+							
+							<dd><a href='https://www.nmpa.gov.cn/' title='国家药品监督管理局' target="_blank">国家药品监督管理局</a></dd>
+							
+						</dl>	
+					</div>
+				</div>
+				<div class="gov-list-box none" id="gov-df">
+					<div class="gov-list">
+						<dl>
+							
+							<dd><a href='http://nyncj.beijing.gov.cn' title='北京农业农村局' target="_blank">北京农业农村局</a></dd>							
+							<dd><a href='http://nync.tj.gov.cn/' title='天津农业农村委' target="_blank">天津农业农村委</a></dd>							
+							<dd><a href='http://nync.hebei.gov.cn' title='河北农业农村厅' target="_blank">河北农业农村厅</a></dd>							
+							<dd><a href='http://nynct.shanxi.gov.cn/' title='山西农业农村厅' target="_blank">山西农业农村厅</a></dd>							
+							<dd><a href='http://nmt.nmg.gov.cn' title='内蒙古农牧厅' target="_blank">内蒙古农牧厅</a></dd>							
+							<dd><a href='http://nync.ln.gov.cn/' title='辽宁农业农村厅' target="_blank">辽宁农业农村厅</a></dd>							
+							<dd><a href='http://agri.jl.gov.cn' title='吉林农业农村厅' target="_blank">吉林农业农村厅</a></dd>							
+							<dd><a href='http://xmy.jl.gov.cn/' title='吉林畜牧业管理局' target="_blank">吉林畜牧业管理局</a></dd>							
+							<dd><a href='http://nynct.hlj.gov.cn' title='黑龙江农业农村厅' target="_blank">黑龙江农业农村厅</a></dd>							
+							<dd><a href='http://nyncw.sh.gov.cn' title='上海农业农村委' target="_blank">上海农业农村委</a></dd>							
+							<dd><a href='http://nynct.jiangsu.gov.cn/' title='江苏农业农村厅' target="_blank">江苏农业农村厅</a></dd>							
+							<dd><a href='http://nynct.zj.gov.cn/' title='浙江农业农村厅' target="_blank">浙江农业农村厅</a></dd>							
+							<dd><a href='http://nync.ah.gov.cn/' title='安徽农业农村厅' target="_blank">安徽农业农村厅</a></dd>							
+							<dd><a href='http://nynct.fujian.gov.cn/' title='福建农业农村厅' target="_blank">福建农业农村厅</a></dd>							
+							<dd><a href='http://nync.jiangxi.gov.cn/' title='江西农业农村厅' target="_blank">江西农业农村厅</a></dd>							
+							<dd><a href='http://nync.shandong.gov.cn/' title='山东农业农村厅' target="_blank">山东农业农村厅</a></dd>							
+							<dd><a href='https://nynct.henan.gov.cn/' title='河南农业农村厅' target="_blank">河南农业农村厅</a></dd>							
+							<dd><a href='http://nyt.hubei.gov.cn/' title='湖北农业农村厅' target="_blank">湖北农业农村厅</a></dd>							
+							<dd><a href='http://agri.hunan.gov.cn/?tdsourcetag=s_pcqq_aiomsg' title='湖南农业农村厅' target="_blank">湖南农业农村厅</a></dd>							
+							<dd><a href='http://dara.gd.gov.cn/' title='广东农业农村厅' target="_blank">广东农业农村厅</a></dd>							
+							<dd><a href='http://nynct.gxzf.gov.cn/' title='广西农业农村厅' target="_blank">广西农业农村厅</a></dd>							
+							<dd><a href='http://agri.hainan.gov.cn/hnsnyt/' title='海南农业农村厅' target="_blank">海南农业农村厅</a></dd>							
+							<dd><a href='http://nyncw.cq.gov.cn/' title='重庆农业农村委' target="_blank">重庆农业农村委</a></dd>							
+							<dd><a href='http://nynct.sc.gov.cn/' title='四川农业农村厅' target="_blank">四川农业农村厅</a></dd>							
+							<dd><a href='http://nynct.guizhou.gov.cn/' title='贵州农业农村厅' target="_blank">贵州农业农村厅</a></dd>							
+							<dd><a href='https://nync.yn.gov.cn/' title='云南农业农村厅' target="_blank">云南农业农村厅</a></dd>							
+							<dd><a href='http://nynct.xizang.gov.cn' title='西藏农业农村厅' target="_blank">西藏农业农村厅</a></dd>							
+							<dd><a href='http://nynct.shaanxi.gov.cn/' title='陕西农业农村厅' target="_blank">陕西农业农村厅</a></dd>							
+							<dd><a href='http://nync.gansu.gov.cn' title='甘肃农业农村厅' target="_blank">甘肃农业农村厅</a></dd>							
+							<dd><a href='http://nynct.qinghai.gov.cn/' title='青海农业农村厅' target="_blank">青海农业农村厅</a></dd>							
+							<dd><a href='http://nynct.nx.gov.cn/' title='宁夏农业农村厅' target="_blank">宁夏农业农村厅</a></dd>							
+							<dd><a href='http://nynct.xinjiang.gov.cn/' title='新疆农业农村厅' target="_blank">新疆农业农村厅</a></dd>							
+							<dd><a href='http://nyj.xjbt.gov.cn/' title='新疆兵团农业农村局' target="_blank">新疆兵团农业农村局</a></dd>							
+						</dl>
+					</div>
+				</div>
+			</div>
+			<div class="footer-line"></div>
+    <div class="yidon_ft_xinxi">
+				<p>主办单位：中华人民共和国农业农村部</p>
+				<p>承办单位：农业农村部信息中心</p>
+				<p>网站识别码bm21000007&nbsp;<a target="_blank" href="https://beian.miit.gov.cn/">京ICP备05039419号-2</a></p>
+				<p><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010502037559" target="_blank"><img src="images/bajgwa.png" width="20" height="20" border="0" />京公网安备 11010502037559号</a></p>
+			</div>
+    <div class="footer-copy main">
+        <a class="footer-left"  href="http://bszs.conac.cn/sitename?method=show&id=0BDDDA8ABE7648E9E053022819ACD6BC">
+            <img src="images/red.png" alt="">
+        </a>
+        <div class="footer-middle">
+            <ul>
+                <li>
+                    <a href="http://www.moa.gov.cn/sy_23468/homeinfo/gybz/" target="_blank">关于我们</a>
+                </li>
+                <li>|</li>
+                <li>
+                    <a href="http://www.moa.gov.cn/sy_23468/homeinfo/wzsm/" target="_blank">网站声明</a>
+                </li>
+                <li>|</li>
+                <li>
+                    <a href="http://www.moa.gov.cn/sy_23468/homeinfo/wzdt/" target="_blank">网站地图</a>
+                </li>
+                <li>|</li>
+                <li>
+                    <a href="http://www.moa.gov.cn/sy_23468/homeinfo/lxwm/" target="_blank">联系我们</a>
+                </li>
+                <li>|</li>
+                <li>
+                    <a href="http://report.moa.gov.cn/report/index.html" target="_blank">访问分析</a>
+                </li>
+                <!--
+                 <li>|</li>
+                <li class="marginRight">
+                <a href="http://jiuban.moa.gov.cn" target="_blank">旧版网站</a>
+                </li> -->
+            </ul>
+            <p>主办单位：中华人民共和国农业农村部&nbsp;&nbsp;&nbsp;&nbsp; 承办单位：
+                <a href="http://www.agri.cn/" target="_blank" style="color:#000">农业农村部信息中心</a> </p>
+            </p>
+            <p>网站识别码bm21000007&nbsp;<a href="https://beian.miit.gov.cn/">京ICP备05039419号-2</a>
+			<a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010502037559" target="_blank"><img src="images/bajgwa.png" width="20" height="20" border="0" />京公网安备 11010502037559号</a>
+           
+            <p class="zuijialiuxilaa">网站保留所有权,未经允许不得复制镜像</p>
+
+        </div>
+        <a class="footer-right">
+            <script type="text/javascript">document.write(unescape("%3Cspan id='_jiucuo_' sitecode='bm21000007' %3E%3C/span%3E%3Cscript   src='http://pucha.kaipuyun.cn/exposure/jiucuo.js' type='text/javascript'%3E%3C/script%3E"));</script>
+            <span id="_jiucuo_" sitecode="bm21000007"></span>
+            <script src="http://pucha.kaipuyun.cn/exposure/jiucuo.js" type="text/javascript"></script>
+            <span id="_span_jiucuo"></span>
+        </a>
+    </div>
+</div>
+</body>
+</html>

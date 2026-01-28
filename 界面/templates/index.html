@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>问答界面</title>
+    <style>
+        .question-box {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            width: 80%;
+            height: 30%;
+            position: absolute;
+            bottom: 10%;
+            left: 10%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .answer-box {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            width: 80%;
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            padding: 10px;
+            overflow: auto; /* 添加 overflow 属性 */
+        }
+
+        .answer-content {
+            overflow: auto;
+        }
+
+        input {
+            flex: 2;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="question-box">
+        <form  method="post"  style="display: flex;">
+            <input type="text" id="question" name="question" placeholder="请输入您的问题" required>
+            <button type="submit">询问</button>
+        </form>
+    </div>
+
+    <div class="answer-box" id="answer-box">
+        <div class="answer-content"></div> <!-- 内部容器 -->
+
+    </div>
+
+<!--    <script>-->
+<!--        document.getElementById('question-form').addEventListener('submit', async function(event) {-->
+<!--            event.preventDefault();-->
+<!--            const formData = new FormData(this);-->
+<!--            const response = await fetch('http://localhost:6006', {-->
+<!--                method: 'POST',-->
+<!--                body: formData-->
+<!--            });-->
+<!--            const data = await response.json();-->
+<!--            document.querySelector('.answer-content').innerText = data.answer; // 修改填充内容的位置-->
+<!--        });-->
+<!--    </script>-->
+</body>
+
+</html>

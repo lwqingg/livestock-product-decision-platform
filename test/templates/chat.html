@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>畜禽产品流通决策建议平台</title>
+    <style>
+        .question-box {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            width: 80%;
+            height: 30%;
+            position: absolute;
+            bottom: 10%;
+            left: 10%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .answer-box {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            width: 80%;
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            padding: 10px;
+            overflow: auto; /* 添加 overflow 属性 */
+        }
+        .answer-content {
+            overflow: auto;
+        }
+
+
+
+        input {
+            flex: 2;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-right: 10px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center">畜禽产品流通决策建议平台</h1>
+   <div class="question-box">
+        <form method="post">
+        <label for="question">请输入您的问题:</label><br>
+        <input type="text" id="question" name="question" required><br><br>
+        <button type="submit">Inquire</button>
+    </form>
+   </div>
+
+<!--    {% if response %}-->
+<!--    <h2>Response:</h2>-->
+<!--    <p>{{ response }}</p>-->
+<!--    {% endif %}-->
+<div class="answer-box" id="answer-box">
+        <div class="answer-content">
+            {% if response %}
+            <h2>Response:</h2>
+            <p>{{ response }}</p>
+        </div>
+            {% endif %}
+        <!-- 内部容器 -->
+    </div>
+</body>
+</html>
